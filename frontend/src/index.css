@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply min-h-screen bg-stone-50 text-stone-900;
+  }
+  ::selection {
+    @apply bg-brand-200 text-brand-900;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-600 ring-offset-2;
+  }
+  button,
+  [role='button'],
+  a,
+  select,
+  summary {
+    cursor: pointer;
+  }
+  button:disabled,
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+  input[type='checkbox'],
+  input[type='radio'] {
+    @apply h-4 w-4 rounded border-stone-300 text-brand-600 accent-brand-600 focus:ring-brand-600;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-brand-600 text-white shadow-sm hover:bg-brand-700 active:bg-brand-800;
+  }
+  .btn-secondary {
+    @apply bg-white text-stone-700 ring-1 ring-inset ring-stone-300 hover:bg-stone-50;
+  }
+  .btn-ghost {
+    @apply text-stone-600 hover:bg-stone-100 hover:text-stone-900;
+  }
+  .btn-danger {
+    @apply bg-rose-700 text-white hover:bg-rose-800;
+  }
+  .btn-sm {
+    @apply min-h-[36px] rounded-lg px-3 py-1.5 text-xs;
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-stone-700;
+  }
+  .field-input {
+    @apply w-full rounded-xl border-0 bg-white px-3.5 py-2.5 text-sm text-stone-900 ring-1 ring-inset ring-stone-300 placeholder:text-stone-400 focus:ring-2 focus:ring-inset focus:ring-brand-600 disabled:bg-stone-100 disabled:text-stone-500;
+  }
+  .field-error {
+    @apply mt-1.5 text-xs font-medium text-rose-700;
+  }
+  .card {
+    @apply rounded-2xl bg-white shadow-card ring-1 ring-stone-900/5;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+  .table-base {
+    @apply w-full text-left text-sm;
+  }
+  .table-base thead th {
+    @apply whitespace-nowrap border-b border-stone-200 bg-stone-50 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-stone-600;
+  }
+  .table-base tbody td {
+    @apply border-b border-stone-100 px-4 py-3 align-middle text-stone-700;
+  }
+  .table-base tbody tr:hover {
+    @apply bg-stone-50/70;
+  }
+  .plate {
+    @apply inline-flex items-center rounded-md bg-stone-900 px-2 py-1 text-[11px] font-bold tracking-[0.18em] text-white;
+  }
+  .bay-lines {
+    background-image: repeating-linear-gradient(
+      135deg,
+      rgb(214 211 209 / 0.6) 0,
+      rgb(214 211 209 / 0.6) 10px,
+      transparent 10px,
+      transparent 26px
+    );
+  }
+  .prose-copy p {
+    @apply text-sm leading-relaxed text-stone-600;
+  }
+  .prose-copy p + p {
+    @apply mt-3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
